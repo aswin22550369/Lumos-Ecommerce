@@ -1,0 +1,97 @@
+
+#root {
+  min-height: 100vh;
+}
+
+.hero-section {
+  background: #f5f5f5;
+}
+
+.min-vh-50 {
+  min-height: 480px;
+}
+
+.hero-image {
+  max-height: 390px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.category-card {
+  background: #f5f5f5;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.category-card:hover {
+  background: #e8e8e8;
+  transform: translateY(-5px);
+}
+
+.product-card {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
+.product-image {
+  height: 210px;
+  object-fit: cover;
+}
+
+@media (max-width: 576px) {
+  .product-image {
+    height: 150px;
+  }
+
+  .hero-section h1 {
+    font-size: 2.5rem;
+  }
+}
+
+/* Selected category */
+.active-category {
+  background: #212529 !important;
+  color: white;
+  border: 2px solid #ffc107;
+}
+
+/* Category interaction */
+.category-card {
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.category-card:hover {
+  background: #e8e8e8;
+  transform: translateY(-5px);
+}
+
+/* Product image */
+.product-image {
+  height: 210px;
+  object-fit: cover;
+}
+
+/* Product cards */
+.product-card {
+  transition: 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Modal layering */
+.modal {
+  z-index: 1055;
+}
+
+.modal-backdrop {
+  z-index: 1050;
+}
