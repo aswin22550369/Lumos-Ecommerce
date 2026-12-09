@@ -247,16 +247,25 @@ The following application features have been tested during development:
 
 ## Screenshots
 
-Add application screenshots here before final submission:
+## Screenshots
 
-- Homepage and product catalogue
-- Customer login and registration
-- Product details and cart
-- Wishlist
-- Razorpay checkout and order confirmation
-- Admin dashboard
-- Product and user management
-- Salesperson order management
+The following screenshots demonstrate the main features of the Lumos E-Commerce application.
+
+### Homepage
+![Homepage](screenshots/Homepage.png)
+
+### Product Catalogue
+![Product List](screenshots/Produuct_list.png)
+
+### Customer Orders
+![Customer Orders](screenshots/Customer_order.png)
+
+### Payment
+![Payment](screenshots/Payment.png)
+
+### Salesperson Product Management
+![Salesperson Product Management](screenshots/Salesperson_product.png)
+
 
 ## Test Accounts
 
