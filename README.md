@@ -4,8 +4,9 @@ A full-stack, role-based e-commerce application built using React, Node.js, Expr
 
 ## Live Application
 
-- **Frontend:** To be added after Vercel deployment.
-- **Backend API:** To be added after Render deployment.
+- **Frontend:** https://lumos-ecommerce-client.vercel.app/
+- **Backend API:** https://lumos-backend-nfb0.onrender.com
+- **API Health Check:** https://lumos-backend-nfb0.onrender.com/api/health
 - **GitHub Repository:** https://github.com/aswin22550369/Lumos-Ecommerce
 
 ## Technology Stack
@@ -193,6 +194,7 @@ Never commit actual `.env` files or private API credentials.
 Lumos integrates Razorpay in Test Mode.
 
 The payment flow:
+
 1. Backend creates a Razorpay order.
 2. Customer completes the payment through Razorpay Checkout.
 3. Frontend sends payment details to the backend.
@@ -220,6 +222,9 @@ The following application features have been tested during development:
 - Admin sales dashboard.
 - Salesperson order visibility and status updates.
 - Desktop and mobile navigation.
+- Production frontend and backend connectivity.
+- Production product retrieval from MongoDB Atlas.
+- Live customer login, shopping cart and Razorpay test payment.
 
 ## Deployment
 
@@ -229,16 +234,16 @@ The following application features have been tested during development:
 - Build command: `npm install`
 - Start command: `npm start`
 - Configure all backend environment variables in Render.
-- Set `CLIENT_URL` to the deployed Vercel frontend URL.
+- Set `CLIENT_URL` to `https://lumos-ecommerce-client.vercel.app`.
+- Production URL: https://lumos-backend-nfb0.onrender.com
 
 ### Frontend — Vercel
 
 - Root directory: `client`
 - Build command: `npm run build`
 - Output directory: `dist`
-- Set `VITE_API_URL` to the deployed Render backend API URL, ending in `/api`.
-
-Update the backend CORS configuration with the deployed frontend URL.
+- Set `VITE_API_URL` to `https://lumos-backend-nfb0.onrender.com/api`.
+- Production URL: https://lumos-ecommerce-client.vercel.app/
 
 ## Screenshots
 
