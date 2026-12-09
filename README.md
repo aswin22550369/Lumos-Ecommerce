@@ -245,7 +245,7 @@ The following application features have been tested during development:
 - Set `VITE_API_URL` to `https://lumos-backend-nfb0.onrender.com/api`.
 - Production URL: https://lumos-ecommerce-client.vercel.app/
 
-## Screenshots
+
 
 ## Screenshots
 
@@ -267,12 +267,17 @@ The following screenshots demonstrate the main features of the Lumos E-Commerce 
 ![Salesperson Product Management](screenshots/Salesperson_product.png)
 
 
-## Test Accounts
+## Test Login Credentials
 
-Add assessment-approved test account details here after deployment.
+The following dedicated test accounts are provided for assessment and application testing.
 
-Do not publish personal passwords or real account credentials in a public repository. Use dedicated test accounts and credentials approved for assessment sharing.
+| Role          | Email / Username        | Password    |
 
+| Administrator | asurendran024@gmail.com | Aswin2004   |
+| Salesperson   | balu@123                | balu@123    |
+| Customer      | nandhu@123              | nandhu@123  |
+
+**Note:** These credentials are provided for assessment purposes only.
 ## Version Control
 
 The project uses Git and GitHub for version control.

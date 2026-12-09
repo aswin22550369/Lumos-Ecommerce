@@ -119,9 +119,9 @@ Use the assessment-approved test accounts for each role.
 
 | Role          | Email / Username         | Password    |
 | ------------- | ------------------------ | ----------- |
-| Administrator | asurendran024@gmail.com | Aswin2004   |
-| Salesperson   | balu@123                | balu@123   |
-| Customer      | nandhu@123              | nandhu@123 |
+| Administrator | asurendran024@gmail.com  | Aswin2004   |
+| Salesperson   | balu@123                 | balu@123    |
+| Customer      | nandhu@123               | nandhu@123  |
 
 
 
