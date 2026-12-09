@@ -1,60 +1,273 @@
 # Lumos E-Commerce Platform
 
-A full-stack, role-based e-commerce platform supporting **Admin**, **Sales Person**, and **User** roles.
+A full-stack, role-based e-commerce application built using React, Node.js, Express and MongoDB. Lumos provides product management, customer shopping, secure authentication, Razorpay payments and role-based dashboards.
 
-## Tech Stack
+## Live Application
 
-- **Frontend:** React.js (Vite)
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB (Mongoose)
-- **Authentication & Security:** JWT, bcrypt
-- **Media Storage:** Cloudinary
-- **Payments:** Razorpay (Test Mode)
-- **Deployment:** Render (Backend), Vercel (Frontend)
+- **Frontend:** To be added after Vercel deployment.
+- **Backend API:** To be added after Render deployment.
+- **GitHub Repository:** https://github.com/aswin22550369/Lumos-Ecommerce
 
-## User Roles
+## Technology Stack
 
-- **User (Customer):** Browse products, manage cart, complete checkout via Razorpay (Test Mode), and track orders.
-- **Sales Person:** Create and update products with images, view orders, and update fulfillment statuses.
-- **Admin:** Full access to products, orders, store analytics, and user role management.
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, Vite, Bootstrap |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas, Mongoose |
+| Authentication | JWT, bcrypt |
+| Image Storage | Cloudinary |
+| Payment Gateway | Razorpay (Test Mode) |
+| Deployment | Vercel, Render |
+| Version Control | Git, GitHub |
+
+## Features
+
+### Customer
+- Customer registration and login.
+- Browse and search products.
+- Filter products by category and price range.
+- View product details and images.
+- Add products to cart and manage quantities.
+- Add and remove wishlist products.
+- Checkout using Razorpay.
+- View personal orders and order status.
+
+### Salesperson
+- Separate salesperson login.
+- Create and manage own products.
+- Upload product images using Cloudinary.
+- View orders containing their products.
+- Update order fulfillment status.
+
+### Administrator
+- Separate admin login.
+- Manage all products.
+- Manage all orders.
+- Manage users and assign roles.
+- View sales dashboard and revenue statistics.
+
+### Security and Integrations
+- JWT-based authentication.
+- Password hashing with bcrypt.
+- Role-based route authorization.
+- Razorpay payment signature verification.
+- Cloudinary image uploads.
+- MongoDB persistence.
 
 ## Project Structure
 
 ```text
 Lumos-Ecommerce/
-├── client/          # React + Vite frontend
-├── server/          # Node.js + Express backend
-│   └── src/
-│       ├── config/
-│       ├── controllers/
-│       ├── middleware/
-│       ├── models/
-│       ├── routes/
-│       └── utils/
+├── client/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── utils/
+│   │   ├── AdminDashboard.jsx
+│   │   ├── AdminOrders.jsx
+│   │   ├── AdminProducts.jsx
+│   │   ├── AdminUsers.jsx
+│   │   ├── AuthModal.jsx
+│   │   ├── Checkout.jsx
+│   │   ├── MyOrders.jsx
+│   │   ├── Wishlist.jsx
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── index.css
+│   ├── .env.example
+│   └── package.json
+│
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── app.js
+│   │   └── server.js
+│   ├── .env.example
+│   └── package.json
+│
 ├── .gitignore
 └── README.md
 ```
 
-## Local Setup (Milestone 1)
+## Local Installation and Setup
 
-### 1. Backend (`server/`)
+### Prerequisites
+
+- Node.js and npm
+- MongoDB Atlas account
+- Cloudinary account
+- Razorpay account (Test Mode)
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/aswin22550369/Lumos-Ecommerce.git
+cd Lumos-Ecommerce
+```
+
+### 2. Configure the backend
 
 ```powershell
 cd server
 Copy-Item .env.example .env
 npm.cmd install
+```
+
+Configure `server/.env`:
+
+```env
+PORT=5000
+NODE_ENV=development
+CLIENT_URL=http://localhost:5173
+
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_jwt_secret
+
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+
+RAZORPAY_KEY_ID=your_razorpay_test_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_test_key_secret
+```
+
+Start the backend:
+
+```powershell
 npm.cmd run dev
 ```
 
-Verify the health endpoint at: `http://localhost:5000/api/health`
+Backend health check:
 
-### 2. Frontend (`client/`)
+`http://localhost:5000/api/health`
+
+### 3. Configure the frontend
+
+Open a second terminal:
 
 ```powershell
 cd client
 Copy-Item .env.example .env
 npm.cmd install
+```
+
+Configure `client/.env`:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend:
+
+```powershell
 npm.cmd run dev
 ```
 
-Open the local URL printed by Vite (typically `http://localhost:5173`).
+Open the Vite URL, usually:
+
+`http://localhost:5173`
+
+## Environment Variables
+
+| Variable | Purpose |
+|---|---|
+| MONGO_URI | MongoDB connection |
+| JWT_SECRET | JWT signing secret |
+| CLIENT_URL | Frontend origin allowed by backend CORS |
+| CLOUDINARY_CLOUD_NAME | Cloudinary cloud |
+| CLOUDINARY_API_KEY | Cloudinary API key |
+| CLOUDINARY_API_SECRET | Cloudinary API secret |
+| RAZORPAY_KEY_ID | Razorpay test key ID |
+| RAZORPAY_KEY_SECRET | Razorpay test secret |
+| VITE_API_URL | Backend API URL used by frontend |
+
+Never commit actual `.env` files or private API credentials.
+
+## Payment Integration
+
+Lumos integrates Razorpay in Test Mode.
+
+The payment flow:
+1. Backend creates a Razorpay order.
+2. Customer completes the payment through Razorpay Checkout.
+3. Frontend sends payment details to the backend.
+4. Backend verifies the HMAC SHA-256 signature.
+5. Backend checks payment status, amount and currency.
+6. The order is marked paid and confirmed.
+7. Product stock is updated and the customer's cart is cleared.
+
+Use Razorpay test credentials for local testing. Do not use real payment credentials in public documentation.
+
+## Testing
+
+The following application features have been tested during development:
+
+- Customer, salesperson and admin authentication.
+- Product search and category filtering.
+- Minimum and maximum price filtering.
+- Product creation, editing and deletion.
+- Cloudinary image uploads.
+- Cart management.
+- Wishlist management.
+- Razorpay test payment and order confirmation.
+- Order history and order management.
+- Admin user and role management.
+- Admin sales dashboard.
+- Salesperson order visibility and status updates.
+- Desktop and mobile navigation.
+
+## Deployment
+
+### Backend — Render
+
+- Root directory: `server`
+- Build command: `npm install`
+- Start command: `npm start`
+- Configure all backend environment variables in Render.
+- Set `CLIENT_URL` to the deployed Vercel frontend URL.
+
+### Frontend — Vercel
+
+- Root directory: `client`
+- Build command: `npm run build`
+- Output directory: `dist`
+- Set `VITE_API_URL` to the deployed Render backend API URL, ending in `/api`.
+
+Update the backend CORS configuration with the deployed frontend URL.
+
+## Screenshots
+
+Add application screenshots here before final submission:
+
+- Homepage and product catalogue
+- Customer login and registration
+- Product details and cart
+- Wishlist
+- Razorpay checkout and order confirmation
+- Admin dashboard
+- Product and user management
+- Salesperson order management
+
+## Test Accounts
+
+Add assessment-approved test account details here after deployment.
+
+Do not publish personal passwords or real account credentials in a public repository. Use dedicated test accounts and credentials approved for assessment sharing.
+
+## Version Control
+
+The project uses Git and GitHub for version control.
+
+- Main branch: `main`
+- Feature branch: `feature/final-assessment`
+
+## Author
+
+**Aswin Surendran**
+
+GitHub: https://github.com/aswin22550369
